@@ -14,7 +14,7 @@ export default function IntroScreen({ onStart }) {
           marginBottom: 6,
         }}
       >
-        Trekking Trainer
+        Aconcagua
       </div>
       <h1
         style={{
@@ -26,10 +26,10 @@ export default function IntroScreen({ onStart }) {
           letterSpacing: -4,
         }}
       >
-        Mochilero
+        6961
       </h1>
       <div style={{ fontSize: 17, fontStyle: 'italic', color: '#78350f', marginTop: 16 }}>
-        3 noches de trekking. Una mochila.
+        3 noches de trekking. Una mochila. 6.961 metros.
         <br />
         Llegá a la cumbre con energía, o no llegás.
       </div>
@@ -72,7 +72,7 @@ export default function IntroScreen({ onStart }) {
           <br />
           {'👉'} Vas a <strong>arrastrar cada ítem</strong> a tu mano para sacarlo
           <br />
-          {'⛰️'} Vas a enfrentar <strong>situaciones</strong> subiendo
+          {'⛰️'} Vas a enfrentar <strong>situaciones</strong> subiendo al Aconcagua
         </div>
       </div>
 

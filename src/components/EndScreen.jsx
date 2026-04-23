@@ -8,7 +8,6 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
 
   const successes = log.filter((l) => l.type === 'success');
   const misses = log.filter((l) => l.type === 'missing');
-  const trapEntry = log.find((l) => l.type === 'trap_weight');
 
   let stars = 0;
   let title, subtitle;
@@ -17,13 +16,13 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
     else if (energy > 40) stars = 2;
     else stars = 1;
     if (stars === 3) {
-      title = 'MOCHILERO EXPERTO';
-      subtitle = 'Llegaste a la cumbre con energía de sobra. Sabés empacar.';
+      title = 'CUMBRE — 6.961 m';
+      subtitle = 'Llegaste al Aconcagua con energía de sobra. Sabés empacar.';
     } else if (stars === 2) {
-      title = 'MOCHILERO HÁBIL';
+      title = 'CUMBRE — 6.961 m';
       subtitle = 'Llegaste, pero con algunos tropiezos en el camino.';
     } else {
-      title = 'MOCHILERO NOVATO';
+      title = 'CUMBRE — 6.961 m';
       subtitle = 'Llegaste de milagro. La próxima, pensá mejor qué llevar.';
     }
   } else {
@@ -103,7 +102,7 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
           {trapsBrought.length > 0 && (
-            <TrapLesson trapsBrought={trapsBrought} penalty={trapEntry?.penalty ?? 0} />
+            <TrapLesson trapsBrought={trapsBrought} />
           )}
 
           {misses.map((m, idx) => (
@@ -220,7 +219,7 @@ function Stats({ energy, successes }) {
   );
 }
 
-function TrapLesson({ trapsBrought, penalty }) {
+function TrapLesson({ trapsBrought }) {
   return (
     <div
       style={{
@@ -233,7 +232,7 @@ function TrapLesson({ trapsBrought, penalty }) {
       }}
     >
       <div style={{ fontWeight: 700, color: '#991b1b', marginBottom: 6 }}>
-        {'⚠️'} Cargaste peso muerto ({penalty} energía)
+        {'⚠️'} Trajiste {trapsBrought.length === 1 ? 'un ítem inútil' : `${trapsBrought.length} ítems inútiles`} — te ocuparon lugar en la mochila
       </div>
       {trapsBrought.map((t) => (
         <div key={t.id} style={{ color: '#451a03', marginTop: 4 }}>

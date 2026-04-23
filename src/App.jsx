@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ITEMS } from './data/items';
 import { SITUATIONS } from './data/situations';
-import { MAX_ITEMS, EFFORT_PER_REMOVAL, TRAP_WEIGHT_PENALTY } from './data/constants';
+import { MAX_ITEMS, EFFORT_PER_REMOVAL } from './data/constants';
 import { useFloatingMessages } from './hooks/useFloatingMessages';
 import IntroScreen from './components/IntroScreen';
 import PackingScreen from './components/PackingScreen';
@@ -40,30 +40,13 @@ export default function App() {
     setSelected(newArr);
   };
 
-  const startClimb = () => {
-    if (selected.length === 0) return;
-    const trapItems = selected.filter((id) => ITEMS.find((i) => i.id === id)?.isTrap);
-    const trapPenalty = trapItems.length * TRAP_WEIGHT_PENALTY;
-    setEnergy(100 - trapPenalty);
-    setSituationIdx(0);
-    setBackpackOrder([...selected]);
-    setPulledOut([]);
-    setLog(
-      trapItems.length > 0
-        ? [{ type: 'trap_weight', items: trapItems, penalty: trapPenalty }]
-        : []
-    );
-    setScreen('climbing');
-    setPhase('pull');
-  };
-
-  useEffect(() => {
-    if (screen !== 'climbing') return;
-    const situation = SITUATIONS[situationIdx];
+  const evaluateSituation = (newIdx, currentBackpack, currentEnergy) => {
+    const situation = SITUATIONS[newIdx];
     const neededItemId = ITEMS.find((i) => i.neededFor === situation.id)?.id;
-    if (!backpackOrder.includes(neededItemId)) {
+    setPulledOut([]);
+    if (!currentBackpack.includes(neededItemId)) {
       setPhase('missing');
-      setEnergy((e) => Math.max(0, e - situation.missingPenalty));
+      setEnergy(Math.max(0, currentEnergy - situation.missingPenalty));
       setLog((l) => [
         ...l,
         {
@@ -76,8 +59,18 @@ export default function App() {
     } else {
       setPhase('pull');
     }
-    setPulledOut([]);
-  }, [situationIdx, screen]);
+  };
+
+  const startClimb = () => {
+    if (selected.length === 0) return;
+    const newBackpackOrder = [...selected];
+    setEnergy(100);
+    setSituationIdx(0);
+    setBackpackOrder(newBackpackOrder);
+    setLog([]);
+    setScreen('climbing');
+    evaluateSituation(0, newBackpackOrder, 100);
+  };
 
   const pullOutItem = (itemId) => {
     if (backpackOrder.length === 0) return;
@@ -123,10 +116,13 @@ export default function App() {
     if (neededItem?.reusable) {
       extras.push(neededItemId);
     }
-    setBackpackOrder((b) => [...b, ...extras]);
+    const newBackpackOrder = [...backpackOrder, ...extras];
+    setBackpackOrder(newBackpackOrder);
 
     if (situationIdx < SITUATIONS.length - 1) {
-      setSituationIdx((i) => i + 1);
+      const newIdx = situationIdx + 1;
+      setSituationIdx(newIdx);
+      evaluateSituation(newIdx, newBackpackOrder, energy);
     } else {
       setScreen('victory');
     }
@@ -138,7 +134,9 @@ export default function App() {
       return;
     }
     if (situationIdx < SITUATIONS.length - 1) {
-      setSituationIdx((i) => i + 1);
+      const newIdx = situationIdx + 1;
+      setSituationIdx(newIdx);
+      evaluateSituation(newIdx, backpackOrder, energy);
     } else {
       setScreen('victory');
     }
