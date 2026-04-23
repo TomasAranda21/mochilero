@@ -114,7 +114,7 @@ export default function InteractiveBackpack({ items, onPullItem, showHint, disab
               padding: 20,
             }}
           >
-            Mochila vac\u00eda
+            Mochila vacía
           </div>
         )}
 
@@ -161,7 +161,7 @@ export default function InteractiveBackpack({ items, onPullItem, showHint, disab
                     letterSpacing: 1,
                   }}
                 >
-                  ARRASTR\u00c1
+                  ARRASTRÁ
                 </span>
               )}
             </div>

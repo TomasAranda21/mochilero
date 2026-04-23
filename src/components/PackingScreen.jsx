@@ -18,13 +18,13 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
             textTransform: 'uppercase',
           }}
         >
-          Paso 1 de 2 \u2014 {selected.length}/{MAX_ITEMS} \u00edtems
+          Paso 1 de 2 — {selected.length}/{MAX_ITEMS} ítems
         </div>
         <h2 style={{ fontSize: 38, margin: '6px 0 0', color: '#451a03', fontWeight: 900 }}>
-          Arm\u00e1 tu mochila
+          Armá tu mochila
         </h2>
         <div style={{ fontSize: 13, color: '#78350f', marginTop: 6, fontStyle: 'italic' }}>
-          Eleg\u00ed \u00edtems y ordenalos con las flechas. Lo de arriba es lo primero que vas a sacar.
+          Elegí ítems y ordenalos con las flechas. Lo de arriba es lo primero que vas a sacar.
         </div>
       </div>
 
@@ -47,7 +47,7 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
               textTransform: 'uppercase',
             }}
           >
-            10 \u00edtems disponibles
+            10 ítems disponibles
           </div>
           <div
             style={{
@@ -87,7 +87,7 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
                       opacity: 0.75,
                     }}
                   >
-                    {isPacked ? '\u2713 AGREGADO' : 'AGREGAR'}
+                    {isPacked ? '✓ AGREGADO' : 'AGREGAR'}
                   </div>
                 </button>
               );
@@ -107,7 +107,7 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
               fontStyle: 'italic',
             }}
           >
-            {'\u{1F4A1}'} Cuidado: no todos son \u00fatiles. Algunos solo pesan.
+            {'💡'} Cuidado: no todos son útiles. Algunos solo pesan.
           </div>
         </div>
 
@@ -145,7 +145,7 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
               boxShadow: canStart ? '0 4px 0 #292524' : 'none',
             }}
           >
-            A LA MONTA\u00d1A {'\u2192'}
+            A LA MONTAÑA {'→'}
           </button>
         </div>
       </div>

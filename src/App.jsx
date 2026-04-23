@@ -26,7 +26,7 @@ export default function App() {
     } else if (selected.length < MAX_ITEMS) {
       setSelected([...selected, itemId]);
     } else {
-      addMessage(`M\u00e1ximo ${MAX_ITEMS} \u00edtems`, 'warn');
+      addMessage(`Máximo ${MAX_ITEMS} ítems`, 'warn');
     }
   };
 
@@ -83,7 +83,7 @@ export default function App() {
     if (backpackOrder.length === 0) return;
     const topItem = backpackOrder[backpackOrder.length - 1];
     if (itemId !== topItem) {
-      addMessage('Solo pod\u00e9s sacar el de arriba', 'warn');
+      addMessage('Solo podés sacar el de arriba', 'warn');
       return;
     }
 
@@ -116,9 +116,14 @@ export default function App() {
 
   const repackAndContinue = () => {
     const situation = SITUATIONS[situationIdx];
-    const neededItemId = ITEMS.find((i) => i.neededFor === situation.id)?.id;
-    const itemsToRepack = pulledOut.filter((id) => id !== neededItemId);
-    setBackpackOrder((b) => [...b, ...itemsToRepack.reverse()]);
+    const neededItem = ITEMS.find((i) => i.neededFor === situation.id);
+    const neededItemId = neededItem?.id;
+    const extras = pulledOut.filter((id) => id !== neededItemId);
+    extras.reverse();
+    if (neededItem?.reusable) {
+      extras.push(neededItemId);
+    }
+    setBackpackOrder((b) => [...b, ...extras]);
 
     if (situationIdx < SITUATIONS.length - 1) {
       setSituationIdx((i) => i + 1);

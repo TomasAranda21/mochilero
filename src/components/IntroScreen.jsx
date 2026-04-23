@@ -1,10 +1,9 @@
 import { MAX_ITEMS } from '../data/constants';
-import { SITUATIONS } from '../data/situations';
 
 export default function IntroScreen({ onStart }) {
   return (
     <div style={{ maxWidth: 640, margin: '0 auto', paddingTop: 40, textAlign: 'center' }}>
-      <div style={{ fontSize: 80, marginBottom: 10 }}>{'\u{1F3D4}\uFE0F'}</div>
+      <div style={{ fontSize: 80, marginBottom: 10 }}>{'🏔️'}</div>
       <div
         style={{
           fontSize: 11,
@@ -30,9 +29,9 @@ export default function IntroScreen({ onStart }) {
         Mochilero
       </h1>
       <div style={{ fontSize: 17, fontStyle: 'italic', color: '#78350f', marginTop: 16 }}>
-        Lleg\u00e1 a la cumbre con energ\u00eda.
+        3 noches de trekking. Una mochila.
         <br />
-        Equivocarte cuesta caro.
+        Llegá a la cumbre con energía, o no llegás.
       </div>
 
       <div
@@ -61,17 +60,19 @@ export default function IntroScreen({ onStart }) {
           Las reglas
         </div>
         <div>
-          {'\u{1F392}'} Eleg\u00eds <strong>hasta {MAX_ITEMS} \u00edtems</strong> de 10 para tu mochila
+          {'🏕️'} Son <strong>3 noches</strong> de trekking hasta la cumbre
           <br />
-          {'\u26A0\uFE0F'} Hay <strong>\u00edtems trampa</strong> que solo pesan y no sirven
+          {'🎒'} Elegís <strong>hasta {MAX_ITEMS} ítems</strong> de 10 para tu mochila
           <br />
-          {'\u{1F4C9}'} Empez\u00e1s con <strong>100 de energ\u00eda</strong>
+          {'💧'} El agua <strong>no se gasta</strong> — siempre vuelve a la mochila
           <br />
-          {'\u{1F4E6}'} La mochila solo se abre desde arriba
+          {'📉'} Empezás con <strong>100 de energía</strong>
           <br />
-          {'\u{1F449}'} Vas a <strong>arrastrar cada \u00edtem</strong> a tu mano para sacarlo
+          {'📦'} La mochila solo se abre desde arriba
           <br />
-          {'\u26F0\uFE0F'} Vas a enfrentar <strong>{SITUATIONS.length} situaciones</strong> subiendo
+          {'👉'} Vas a <strong>arrastrar cada ítem</strong> a tu mano para sacarlo
+          <br />
+          {'⛰️'} Vas a enfrentar <strong>situaciones</strong> subiendo
         </div>
       </div>
 
@@ -94,7 +95,7 @@ export default function IntroScreen({ onStart }) {
         onMouseDown={(e) => (e.currentTarget.style.transform = 'translateY(2px)')}
         onMouseUp={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
       >
-        EMPEZAR {'\u2192'}
+        EMPEZAR {'→'}
       </button>
     </div>
   );

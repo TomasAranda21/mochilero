@@ -159,7 +159,7 @@ function Header({ situation, situationIdx, energy, energyColor, textColor, subTe
             textTransform: 'uppercase',
           }}
         >
-          Energ\u00eda
+          Energía
         </div>
         <div style={{ fontSize: 22, fontWeight: 900, color: energyColor }}>{energy}/100</div>
         <div
@@ -210,14 +210,14 @@ function PullPhase({ neededItem, extrasRemoved, pulledOut, isDarkBg, textColor, 
             textTransform: 'uppercase',
           }}
         >
-          Necesit\u00e1s
+          Necesitás
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <span style={{ fontSize: 40 }}>{neededItem?.emoji}</span>
           <div>
             <div style={{ fontSize: 18, fontWeight: 700 }}>{neededItem?.name}</div>
             <div style={{ fontSize: 12, color: subTextColor }}>
-              Sac\u00e1 \u00edtems de la mochila hasta encontrarlo.
+              Sacá ítems de la mochila hasta encontrarlo.
             </div>
           </div>
         </div>
@@ -238,8 +238,8 @@ function PullPhase({ neededItem, extrasRemoved, pulledOut, isDarkBg, textColor, 
             fontWeight: 700,
           }}
         >
-          {'\u{1F53B}'} {extrasRemoved} {extrasRemoved === 1 ? '\u00edtem sacado' : '\u00edtems sacados'} de m\u00e1s
-          {' '}\u00b7 -{extrasRemoved * EFFORT_PER_REMOVAL} energ\u00eda
+          {'🔻'} {extrasRemoved} {extrasRemoved === 1 ? 'ítem sacado' : 'ítems sacados'} de más
+          {' '}· -{extrasRemoved * EFFORT_PER_REMOVAL} energía
         </div>
       )}
 
@@ -317,14 +317,14 @@ function UsedPhase({ neededItem, extrasRemoved, isDarkBg, textColor, subTextColo
             textTransform: 'uppercase',
           }}
         >
-          {'\u2713'} Problema resuelto
+          {'✓'} Problema resuelto
         </div>
         <div style={{ fontSize: 16, fontWeight: 700, color: textColor, marginBottom: 8 }}>
           Usaste {neededItem?.emoji} {neededItem?.name}
         </div>
         {extrasRemoved === 0 && (
           <div style={{ fontSize: 13, color: isDarkBg ? '#6ee7b7' : '#065f46', fontWeight: 700 }}>
-            {'\u{1F3AF}'} Lo ten\u00edas justo arriba. Cero esfuerzo extra.
+            {'🎯'} Lo tenías justo arriba. Cero esfuerzo extra.
           </div>
         )}
         {extrasRemoved === 1 && (
@@ -334,12 +334,24 @@ function UsedPhase({ neededItem, extrasRemoved, isDarkBg, textColor, subTextColo
         )}
         {extrasRemoved === 2 && (
           <div style={{ fontSize: 13, color: isDarkBg ? '#fb923c' : '#b45309', fontWeight: 700 }}>
-            Sacaste 2 cosas. Este \u00edtem deber\u00eda haber estado m\u00e1s arriba.
+            Sacaste 2 cosas. Este ítem debería haber estado más arriba.
           </div>
         )}
         {extrasRemoved >= 3 && (
           <div style={{ fontSize: 13, color: isDarkBg ? '#fca5a5' : '#991b1b', fontWeight: 700 }}>
-            Sacaste {extrasRemoved} cosas. Perdiste mucha energ\u00eda por mal orden.
+            Sacaste {extrasRemoved} cosas. Perdiste mucha energía por mal orden.
+          </div>
+        )}
+        {neededItem?.reusable && (
+          <div
+            style={{
+              marginTop: 10,
+              fontSize: 13,
+              color: isDarkBg ? '#93c5fd' : '#1d4ed8',
+              fontWeight: 700,
+            }}
+          >
+            💧 La guardaste de vuelta en la mochila.
           </div>
         )}
         <div
@@ -350,7 +362,7 @@ function UsedPhase({ neededItem, extrasRemoved, isDarkBg, textColor, subTextColo
             fontStyle: 'italic',
           }}
         >
-          Ahora guard\u00e1s todo y segu\u00eds subiendo.
+          Ahora guardás todo y seguís subiendo.
         </div>
       </div>
 
@@ -374,7 +386,7 @@ function UsedPhase({ neededItem, extrasRemoved, isDarkBg, textColor, subTextColo
         onMouseDown={(e) => (e.currentTarget.style.transform = 'translateY(2px)')}
         onMouseUp={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
       >
-        SIGUIENTE {'\u2192'}
+        SIGUIENTE {'→'}
       </button>
     </>
   );
@@ -403,10 +415,10 @@ function MissingPhase({ neededItem, situation, isDarkBg, textColor, onContinue }
             textTransform: 'uppercase',
           }}
         >
-          {'\u2717'} No lo trajiste
+          {'✗'} No lo trajiste
         </div>
         <div style={{ fontSize: 16, fontWeight: 700, color: textColor, marginBottom: 8 }}>
-          Te falt\u00f3 {neededItem?.emoji} {neededItem?.name}
+          Te faltó {neededItem?.emoji} {neededItem?.name}
         </div>
         <div style={{ fontSize: 13, color: textColor, marginBottom: 10 }}>
           {situation.missingMessage}
@@ -419,7 +431,7 @@ function MissingPhase({ neededItem, situation, isDarkBg, textColor, onContinue }
             fontFamily: 'monospace',
           }}
         >
-          -{situation.missingPenalty} ENERG\u00cdA
+          -{situation.missingPenalty} ENERGÍA
         </div>
       </div>
 
@@ -443,7 +455,7 @@ function MissingPhase({ neededItem, situation, isDarkBg, textColor, onContinue }
         onMouseDown={(e) => (e.currentTarget.style.transform = 'translateY(2px)')}
         onMouseUp={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
       >
-        SIGUIENTE {'\u2192'}
+        SIGUIENTE {'→'}
       </button>
     </>
   );

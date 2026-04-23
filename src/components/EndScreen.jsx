@@ -18,17 +18,17 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
     else stars = 1;
     if (stars === 3) {
       title = 'MOCHILERO EXPERTO';
-      subtitle = 'Llegaste a la cumbre con energ\u00eda de sobra. Sab\u00e9s empacar.';
+      subtitle = 'Llegaste a la cumbre con energía de sobra. Sabés empacar.';
     } else if (stars === 2) {
-      title = 'MOCHILERO H\u00c1BIL';
+      title = 'MOCHILERO HÁBIL';
       subtitle = 'Llegaste, pero con algunos tropiezos en el camino.';
     } else {
       title = 'MOCHILERO NOVATO';
-      subtitle = 'Llegaste de milagro. La pr\u00f3xima, pens\u00e1 mejor qu\u00e9 llevar.';
+      subtitle = 'Llegaste de milagro. La próxima, pensá mejor qué llevar.';
     }
   } else {
     title = 'NO LLEGASTE';
-    subtitle = 'Te quedaste sin energ\u00eda. Tuviste que bajar de la monta\u00f1a.';
+    subtitle = 'Te quedaste sin energía. Tuviste que bajar de la montaña.';
   }
 
   return (
@@ -44,7 +44,7 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
             textTransform: 'uppercase',
           }}
         >
-          {victory ? 'Misi\u00f3n completada' : 'Misi\u00f3n fallida'}
+          {victory ? 'Misión completada' : 'Misión fallida'}
         </div>
         {victory && (
           <div style={{ fontSize: 44, marginBottom: 4 }}>
@@ -57,12 +57,12 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
                   animation: i < stars ? `popIn 0.5s ease ${i * 0.2}s both` : 'none',
                 }}
               >
-                {'\u2605'}
+                {'★'}
               </span>
             ))}
           </div>
         )}
-        {!victory && <div style={{ fontSize: 64, marginBottom: 4 }}>{'\u26F0\uFE0F'}</div>}
+        {!victory && <div style={{ fontSize: 64, marginBottom: 4 }}>{'⛰️'}</div>}
         <h1
           style={{
             fontSize: 44,
@@ -98,7 +98,7 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
             textTransform: 'uppercase',
           }}
         >
-          Qu\u00e9 aprendiste
+          Qué aprendiste
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -131,11 +131,13 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
                   textAlign: 'center',
                 }}
               >
-                {'\u{1F3AF}'} Empacaste como un profesional. No hay nada que mejorar.
+                {'🎯'} Empacaste como un profesional. No hay nada que mejorar.
               </div>
             )}
         </div>
       </div>
+
+      <OptimalOrder />
 
       <div
         style={{
@@ -150,9 +152,9 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
           marginBottom: 20,
         }}
       >
-        {'\u{1F4A1}'} <strong>Regla de oro:</strong> lo \u00faltimo que guard\u00e1s es lo primero que necesit\u00e1s.
+        {'💡'} <strong>Regla de oro:</strong> lo último que guardás es lo primero que necesitás.
         <br />
-        Y cada gramo de m\u00e1s, te cuesta un paso menos.
+        Y cada gramo de más, te cuesta un paso menos.
       </div>
 
       <button
@@ -192,7 +194,7 @@ function Stats({ energy, successes }) {
     <div style={{ display: 'flex', justifyContent: 'center', gap: 28, marginBottom: 22 }}>
       <div style={{ textAlign: 'center' }}>
         <div style={{ fontFamily: 'monospace', fontSize: 10, letterSpacing: 3, color: '#92400e' }}>
-          ENERG\u00cdA FINAL
+          ENERGÍA FINAL
         </div>
         <div
           style={{
@@ -231,7 +233,7 @@ function TrapLesson({ trapsBrought, penalty }) {
       }}
     >
       <div style={{ fontWeight: 700, color: '#991b1b', marginBottom: 6 }}>
-        {'\u26A0\uFE0F'} Cargaste peso muerto ({penalty} energ\u00eda)
+        {'⚠️'} Cargaste peso muerto ({penalty} energía)
       </div>
       {trapsBrought.map((t) => (
         <div key={t.id} style={{ color: '#451a03', marginTop: 4 }}>
@@ -258,7 +260,7 @@ function MissLesson({ miss }) {
       }}
     >
       <div style={{ fontWeight: 700, color: '#991b1b', marginBottom: 4 }}>
-        {sit?.emoji} Te falt\u00f3: {item?.name} (-{miss.penalty} energ\u00eda)
+        {sit?.emoji} Te faltó: {item?.name} (-{miss.penalty} energía)
       </div>
       <div style={{ color: '#451a03' }}>{sit?.missingMessage}</div>
     </div>
@@ -280,10 +282,119 @@ function OrderLesson({ success }) {
       }}
     >
       <div style={{ fontWeight: 700, color: '#92400e', marginBottom: 4 }}>
-        {sit?.emoji} {item?.name} estaba muy abajo (-{success.effort} energ\u00eda)
+        {sit?.emoji} {item?.name} estaba muy abajo (-{success.effort} energía)
       </div>
       <div style={{ color: '#451a03' }}>
-        Sacaste {success.removalCount} cosas para llegar. Deber\u00eda haber estado m\u00e1s arriba.
+        Sacaste {success.removalCount} cosas para llegar. Debería haber estado más arriba.
+      </div>
+    </div>
+  );
+}
+
+function OptimalOrder() {
+  // Optimal: items in reverse situation order (first needed on top)
+  const optimalItems = SITUATIONS.map((sit) =>
+    ITEMS.find((i) => i.neededFor === sit.id)
+  ).reverse();
+
+  return (
+    <div
+      style={{
+        background: 'rgba(69,26,3,0.08)',
+        border: '2px solid rgba(69,26,3,0.2)',
+        padding: '18px 22px',
+        borderRadius: 4,
+        marginBottom: 18,
+      }}
+    >
+      <div
+        style={{
+          fontFamily: 'monospace',
+          fontSize: 11,
+          letterSpacing: 3,
+          color: '#92400e',
+          marginBottom: 12,
+          textTransform: 'uppercase',
+        }}
+      >
+        Orden óptimo de la mochila
+      </div>
+
+      <div style={{ display: 'flex', gap: 20, alignItems: 'start', flexWrap: 'wrap' }}>
+        <div style={{ flex: '0 0 220px' }}>
+          <div
+            style={{
+              background: 'linear-gradient(180deg, #a16207 0%, #854d0e 100%)',
+              borderRadius: '4px 4px 16px 16px',
+              padding: '10px 8px',
+              display: 'flex',
+              flexDirection: 'column-reverse',
+              gap: 4,
+            }}
+          >
+            {optimalItems.map((item, i) => {
+              const isTop = i === optimalItems.length - 1;
+              return (
+                <div
+                  key={item.id}
+                  style={{
+                    background: item.color,
+                    color: '#fff',
+                    padding: '6px 8px',
+                    borderRadius: 3,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    fontSize: 11,
+                    fontWeight: 700,
+                    border: '1px solid rgba(0,0,0,0.15)',
+                  }}
+                >
+                  <span style={{ fontSize: 16 }}>{item.emoji}</span>
+                  <span style={{ flex: 1 }}>{item.name}</span>
+                  {isTop && (
+                    <span
+                      style={{
+                        fontFamily: 'monospace',
+                        fontSize: 8,
+                        background: 'rgba(255,255,255,0.3)',
+                        padding: '1px 4px',
+                        borderRadius: 2,
+                      }}
+                    >
+                      ARRIBA
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div style={{ flex: 1, minWidth: 200 }}>
+          <div style={{ fontSize: 13, lineHeight: 1.7, color: '#451a03' }}>
+            <div style={{ fontWeight: 700, marginBottom: 8 }}>
+              ¿Por qué este orden?
+            </div>
+            <div style={{ marginBottom: 6 }}>
+              <strong>💧 Agua arriba de todo</strong> — Es lo primero que necesitás (sed a las 2 horas).
+              Además es reutilizable: siempre vuelve a la mochila, así que va a quedar arriba
+              el resto del viaje.
+            </div>
+            <div style={{ marginBottom: 6 }}>
+              <strong>📦 Cada ítem en orden de uso</strong> — Snacks segundo (hambre llega antes que el frío),
+              buzo tercero, botiquín cuarto... Cuanto antes lo necesitás, más arriba va.
+            </div>
+            <div style={{ marginBottom: 6 }}>
+              <strong>⛺ Carpa al fondo</strong> — Solo la usás la última noche.
+              Dejarla abajo de todo evita sacarla y meterla cada vez.
+            </div>
+            <div>
+              <strong>🚫 Cero trampas</strong> — Radio, vino y zapatillas extra solo pesan.
+              Cada ítem trampa te resta energía antes de empezar.
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -55,7 +55,7 @@ export default function StaticBackpack({ items, editable = false, onMove = null 
               padding: 20,
             }}
           >
-            Mochila vac\u00eda
+            Mochila vacía
           </div>
         )}
         {itemObjs.map((item, i) => {
@@ -96,7 +96,7 @@ export default function StaticBackpack({ items, editable = false, onMove = null 
                       lineHeight: 1,
                     }}
                   >
-                    {'\u25B2'}
+                    {'▲'}
                   </button>
                   <button
                     onClick={() => onMove(item.id, -1)}
@@ -112,7 +112,7 @@ export default function StaticBackpack({ items, editable = false, onMove = null 
                       lineHeight: 1,
                     }}
                   >
-                    {'\u25BC'}
+                    {'▼'}
                   </button>
                 </div>
               )}

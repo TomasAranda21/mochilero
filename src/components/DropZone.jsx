@@ -24,7 +24,7 @@ export default function DropZone({ isDarkBg, textColor, subTextColor, showHint }
           animation: showHint ? 'handWave 1.5s ease-in-out infinite' : 'none',
         }}
       >
-        {'\u270B'}
+        {'✋'}
       </div>
       <div
         style={{
@@ -35,10 +35,10 @@ export default function DropZone({ isDarkBg, textColor, subTextColor, showHint }
           textTransform: 'uppercase',
         }}
       >
-        Solt\u00e1 ac\u00e1
+        Soltá acá
       </div>
       <div style={{ fontSize: 13, color: textColor, maxWidth: 260 }}>
-        Arrastr\u00e1 el \u00edtem <strong>resaltado</strong> de la mochila hasta tu mano
+        Arrastrá el ítem <strong>resaltado</strong> de la mochila hasta tu mano
       </div>
 
       <style>{`
