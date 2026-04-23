@@ -1,10 +1,12 @@
 import { ITEMS } from '../data/items';
 import { MAX_ITEMS } from '../data/constants';
+import { useIsMobile } from '../hooks/useIsMobile';
 import StaticBackpack from './StaticBackpack';
 import FloatingMessages from './FloatingMessages';
 
 export default function PackingScreen({ selected, onToggle, onMove, onStart, floatingMessages }) {
   const canStart = selected.length > 0;
+  const isMobile = useIsMobile();
 
   return (
     <div style={{ maxWidth: 1000, margin: '0 auto', position: 'relative' }}>
@@ -20,7 +22,7 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
         >
           Paso 1 de 2 — {selected.length}/{MAX_ITEMS} ítems
         </div>
-        <h2 style={{ fontSize: 38, margin: '6px 0 0', color: '#451a03', fontWeight: 900 }}>
+        <h2 style={{ fontSize: isMobile ? 28 : 38, margin: '6px 0 0', color: '#451a03', fontWeight: 900 }}>
           Armá tu mochila
         </h2>
         <div style={{ fontSize: 13, color: '#78350f', marginTop: 6, fontStyle: 'italic' }}>
@@ -31,8 +33,8 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: '1fr 300px',
-          gap: 32,
+          gridTemplateColumns: isMobile ? '1fr' : '1fr 300px',
+          gap: isMobile ? 20 : 32,
           alignItems: 'start',
         }}
       >
@@ -52,8 +54,8 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fill, minmax(140px, 1fr))',
-              gap: 10,
+              gridTemplateColumns: isMobile ? 'repeat(auto-fill, minmax(100px, 1fr))' : 'repeat(auto-fill, minmax(140px, 1fr))',
+              gap: isMobile ? 8 : 10,
             }}
           >
             {ITEMS.map((item) => {
@@ -67,7 +69,7 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
                     color: isPacked ? '#fef3c7' : '#451a03',
                     border: `3px solid ${isPacked ? '#451a03' : item.color}`,
                     borderRadius: 4,
-                    padding: '14px 10px',
+                    padding: isMobile ? '10px 6px' : '14px 10px',
                     cursor: 'pointer',
                     fontFamily: 'inherit',
                     textAlign: 'center',
@@ -76,8 +78,8 @@ export default function PackingScreen({ selected, onToggle, onMove, onStart, flo
                     transform: isPacked ? 'translateY(3px)' : 'translateY(0)',
                   }}
                 >
-                  <div style={{ fontSize: 40, lineHeight: 1 }}>{item.emoji}</div>
-                  <div style={{ fontSize: 13, fontWeight: 700, marginTop: 6 }}>{item.name}</div>
+                  <div style={{ fontSize: isMobile ? 28 : 40, lineHeight: 1 }}>{item.emoji}</div>
+                  <div style={{ fontSize: isMobile ? 11 : 13, fontWeight: 700, marginTop: 4 }}>{item.name}</div>
                   <div
                     style={{
                       fontFamily: 'monospace',

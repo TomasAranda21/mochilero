@@ -1,6 +1,7 @@
 import { ITEMS } from '../data/items';
 import { SITUATIONS } from '../data/situations';
 import { EFFORT_PER_REMOVAL } from '../data/constants';
+import { useIsMobile } from '../hooks/useIsMobile';
 import InteractiveBackpack from './InteractiveBackpack';
 import DropZone from './DropZone';
 import FloatingMessages from './FloatingMessages';
@@ -17,6 +18,7 @@ export default function ClimbingScreen({
   showHint,
   floatingMessages,
 }) {
+  const isMobile = useIsMobile();
   const isDarkBg = ['oscuridad', 'noche'].includes(situation.id);
   const textColor = isDarkBg ? '#fef3c7' : '#451a03';
   const subTextColor = isDarkBg ? 'rgba(254,243,199,0.8)' : '#78350f';
@@ -36,14 +38,15 @@ export default function ClimbingScreen({
         energyColor={energyColor}
         textColor={textColor}
         subTextColor={subTextColor}
+        isMobile={isMobile}
       />
 
-      <div style={{ textAlign: 'center', marginBottom: 16 }}>
-        <div style={{ fontSize: 60, marginBottom: 2 }}>{situation.emoji}</div>
-        <h2 style={{ fontSize: 34, margin: 0, fontWeight: 900, color: textColor }}>
+      <div style={{ textAlign: 'center', marginBottom: isMobile ? 12 : 16 }}>
+        <div style={{ fontSize: isMobile ? 40 : 60, marginBottom: 2 }}>{situation.emoji}</div>
+        <h2 style={{ fontSize: isMobile ? 24 : 34, margin: 0, fontWeight: 900, color: textColor }}>
           {situation.title}
         </h2>
-        <div style={{ fontSize: 14, fontStyle: 'italic', color: subTextColor, marginTop: 4 }}>
+        <div style={{ fontSize: isMobile ? 13 : 14, fontStyle: 'italic', color: subTextColor, marginTop: 4 }}>
           {situation.description}
         </div>
       </div>
@@ -51,11 +54,22 @@ export default function ClimbingScreen({
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: '1fr 300px',
-          gap: 32,
+          gridTemplateColumns: isMobile ? '1fr' : '1fr 300px',
+          gap: isMobile ? 16 : 32,
           alignItems: 'start',
         }}
       >
+        {isMobile && (
+          <div>
+            <InteractiveBackpack
+              items={backpackOrder}
+              onPullItem={onPullItem}
+              showHint={showHint && phase === 'pull'}
+              disabled={phase !== 'pull'}
+            />
+          </div>
+        )}
+
         <div>
           {phase === 'pull' && (
             <PullPhase
@@ -91,14 +105,16 @@ export default function ClimbingScreen({
           )}
         </div>
 
-        <div>
-          <InteractiveBackpack
-            items={backpackOrder}
-            onPullItem={onPullItem}
-            showHint={showHint && phase === 'pull'}
-            disabled={phase !== 'pull'}
-          />
-        </div>
+        {!isMobile && (
+          <div>
+            <InteractiveBackpack
+              items={backpackOrder}
+              onPullItem={onPullItem}
+              showHint={showHint && phase === 'pull'}
+              disabled={phase !== 'pull'}
+            />
+          </div>
+        )}
       </div>
 
       <FloatingMessages messages={floatingMessages} />
@@ -106,7 +122,7 @@ export default function ClimbingScreen({
   );
 }
 
-function Header({ situation, situationIdx, energy, energyColor, textColor, subTextColor }) {
+function Header({ situation, situationIdx, energy, energyColor, textColor, subTextColor, isMobile }) {
   return (
     <div
       style={{
@@ -114,7 +130,7 @@ function Header({ situation, situationIdx, energy, energyColor, textColor, subTe
         justifyContent: 'space-between',
         alignItems: 'center',
         marginBottom: 14,
-        gap: 16,
+        gap: isMobile ? 8 : 16,
       }}
     >
       <div>
@@ -129,18 +145,18 @@ function Header({ situation, situationIdx, energy, energyColor, textColor, subTe
         >
           Altitud
         </div>
-        <div style={{ fontSize: 22, fontWeight: 900, color: textColor }}>
+        <div style={{ fontSize: isMobile ? 16 : 22, fontWeight: 900, color: textColor }}>
           {situation.altitude}
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 6, flex: 1, justifyContent: 'center' }}>
+      <div style={{ display: 'flex', gap: isMobile ? 4 : 6, flex: 1, justifyContent: 'center' }}>
         {SITUATIONS.map((_, i) => (
           <div
             key={i}
             style={{
-              width: i === situationIdx ? 20 : 8,
-              height: 8,
+              width: i === situationIdx ? (isMobile ? 14 : 20) : (isMobile ? 6 : 8),
+              height: isMobile ? 6 : 8,
               borderRadius: 4,
               background: i <= situationIdx ? textColor : `${textColor}33`,
               transition: 'all 0.3s',
@@ -149,7 +165,7 @@ function Header({ situation, situationIdx, energy, energyColor, textColor, subTe
         ))}
       </div>
 
-      <div style={{ minWidth: 160, textAlign: 'right' }}>
+      <div style={{ minWidth: isMobile ? 100 : 160, textAlign: 'right' }}>
         <div
           style={{
             fontFamily: 'monospace',
@@ -161,7 +177,7 @@ function Header({ situation, situationIdx, energy, energyColor, textColor, subTe
         >
           Energía
         </div>
-        <div style={{ fontSize: 22, fontWeight: 900, color: energyColor }}>{energy}/100</div>
+        <div style={{ fontSize: isMobile ? 16 : 22, fontWeight: 900, color: energyColor }}>{energy}/100</div>
         <div
           style={{
             height: 6,

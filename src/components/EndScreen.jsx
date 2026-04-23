@@ -1,7 +1,9 @@
 import { ITEMS } from '../data/items';
 import { SITUATIONS } from '../data/situations';
+import { useIsMobile } from '../hooks/useIsMobile';
 
 export default function EndScreen({ victory, energy, log, selected, onRetry }) {
+  const isMobile = useIsMobile();
   const trapsBrought = selected
     .map((id) => ITEMS.find((i) => i.id === id))
     .filter((i) => i && i.isTrap);
@@ -64,7 +66,7 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
         {!victory && <div style={{ fontSize: 64, marginBottom: 4 }}>{'⛰️'}</div>}
         <h1
           style={{
-            fontSize: 44,
+            fontSize: isMobile ? 28 : 44,
             margin: '0 0 6px',
             color: victory ? '#451a03' : '#7f1d1d',
             fontWeight: 900,
@@ -76,7 +78,7 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
         <div style={{ fontSize: 15, fontStyle: 'italic', color: '#78350f' }}>{subtitle}</div>
       </div>
 
-      <Stats energy={energy} successes={successes} />
+      <Stats energy={energy} successes={successes} isMobile={isMobile} />
 
       <div
         style={{
@@ -136,7 +138,7 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
         </div>
       </div>
 
-      <OptimalOrder />
+      <OptimalOrder isMobile={isMobile} />
 
       <div
         style={{
@@ -188,16 +190,16 @@ export default function EndScreen({ victory, energy, log, selected, onRetry }) {
   );
 }
 
-function Stats({ energy, successes }) {
+function Stats({ energy, successes, isMobile }) {
   return (
-    <div style={{ display: 'flex', justifyContent: 'center', gap: 28, marginBottom: 22 }}>
+    <div style={{ display: 'flex', justifyContent: 'center', gap: isMobile ? 20 : 28, marginBottom: 22 }}>
       <div style={{ textAlign: 'center' }}>
         <div style={{ fontFamily: 'monospace', fontSize: 10, letterSpacing: 3, color: '#92400e' }}>
           ENERGÍA FINAL
         </div>
         <div
           style={{
-            fontSize: 40,
+            fontSize: isMobile ? 30 : 40,
             fontWeight: 900,
             color: energy > 40 ? '#10b981' : energy > 0 ? '#f59e0b' : '#ef4444',
             lineHeight: 1,
@@ -211,7 +213,7 @@ function Stats({ energy, successes }) {
         <div style={{ fontFamily: 'monospace', fontSize: 10, letterSpacing: 3, color: '#92400e' }}>
           SITUACIONES OK
         </div>
-        <div style={{ fontSize: 40, fontWeight: 900, color: '#451a03', lineHeight: 1 }}>
+        <div style={{ fontSize: isMobile ? 30 : 40, fontWeight: 900, color: '#451a03', lineHeight: 1 }}>
           {successes.length}/{SITUATIONS.length}
         </div>
       </div>
@@ -290,7 +292,7 @@ function OrderLesson({ success }) {
   );
 }
 
-function OptimalOrder() {
+function OptimalOrder({ isMobile }) {
   // Optimal: items in reverse situation order (first needed on top)
   const optimalItems = SITUATIONS.map((sit) =>
     ITEMS.find((i) => i.neededFor === sit.id)
@@ -319,8 +321,8 @@ function OptimalOrder() {
         Orden óptimo de la mochila
       </div>
 
-      <div style={{ display: 'flex', gap: 20, alignItems: 'start', flexWrap: 'wrap' }}>
-        <div style={{ flex: '0 0 220px' }}>
+      <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: 20, alignItems: 'start' }}>
+        <div style={{ flex: isMobile ? 'none' : '0 0 220px', width: isMobile ? '100%' : 'auto' }}>
           <div
             style={{
               background: 'linear-gradient(180deg, #a16207 0%, #854d0e 100%)',
@@ -389,8 +391,8 @@ function OptimalOrder() {
               Dejarla abajo de todo evita sacarla y meterla cada vez.
             </div>
             <div>
-              <strong>🚫 Cero trampas</strong> — Radio, vino y zapatillas extra solo pesan.
-              Cada ítem trampa te resta energía antes de empezar.
+              <strong>🚫 Cero trampas</strong> — Game Boy, birra y zapatillas extra solo pesan.
+              Cada ítem trampa te ocupa un lugar que necesitás.
             </div>
           </div>
         </div>
